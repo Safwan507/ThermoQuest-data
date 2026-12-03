@@ -1,0 +1,62 @@
+{
+  "version": "2.2.0",
+  "seed": 301,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "sklearn": "1.8.0",
+  "csv_rows": 120,
+  "unique_energy_cases": 40,
+  "note": "Synthetic energy-accounting cases, not plant measurements. Refrigeration and heat-pump numeric feature/label pairs coincide. All four power cycles share 20 equivalent cases and one power model. Effective independent test feature groups: eight, not 24. No general accuracy claim.",
+  "split": "Fixed 80/20 holdout, 16 training and four test cases per family. Equivalent cases across cycles use identical split. Minimum k=3, equal-distance boundary neighbors included with inverse-distance weights; baseline tree depth=3 fixed in advance; no hyperparameter tuning on test.",
+  "families": {
+    "cooling": {
+      "unique_cases": 20,
+      "train": 16,
+      "test": 4,
+      "target": "cop",
+      "knn": {
+        "mae": 0.846540024383044,
+        "rmse": 0.9226262761608839,
+        "r2": 0.6485205696154841
+      },
+      "decision_tree": {
+        "mae": 1.0208333333333335,
+        "rmse": 1.0905210273585335,
+        "r2": 0.5089605734767024
+      }
+    },
+    "heating": {
+      "unique_cases": 20,
+      "train": 16,
+      "test": 4,
+      "target": "cop",
+      "knn": {
+        "mae": 0.846540024383044,
+        "rmse": 0.9226262761608839,
+        "r2": 0.6485205696154841
+      },
+      "decision_tree": {
+        "mae": 1.0208333333333335,
+        "rmse": 1.0905210273585335,
+        "r2": 0.5089605734767024
+      }
+    },
+    "power": {
+      "unique_cases": 20,
+      "train": 16,
+      "test": 4,
+      "target": "eta_fraction",
+      "knn": {
+        "mae": 0.016638386603652078,
+        "rmse": 0.022068610371065552,
+        "r2": 0.9761392919249368
+      },
+      "decision_tree": {
+        "mae": 0.1,
+        "rmse": 0.12225406150944662,
+        "r2": 0.26774904735982585
+      }
+    }
+  },
+  "source_sha256": "9e1852b6de46da31081c6dc67412aea80ab14f99b423707f12d0d3c8bf8c237d"
+}

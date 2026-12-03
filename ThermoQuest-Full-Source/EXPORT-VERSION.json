@@ -1,0 +1,16 @@
+{
+  "package": "2.3.0-BFS",
+  "published_site_version": 9,
+  "source_commit": "179553c68d8efd69de2bfc6c359540a63908e75c",
+  "export_date": "2026-12-03",
+  "checks": "46 automated JavaScript tests passed; production build passed",
+  "included": "tracked source, built game, assets, datasets, Python ML scripts, documentation and tests",
+  "not_included": "node_modules, Git internals, site-specific hosting identity, Colab notebook .ipynb",
+  "changes": [
+    "BFS for Goal-Based and Utility-Based",
+    "Project Game utility = negative path length",
+    "Polynomial, Linear, Decision Tree predictions",
+    "bounded ML sliders",
+    "Colab core first on intro"
+  ]
+}

@@ -1,0 +1,146 @@
+[
+  {
+    "family": "cooling",
+    "heat": 20.0,
+    "net": 10.0,
+    "python_prediction": 3.2422324434095864
+  },
+  {
+    "family": "cooling",
+    "heat": 60.0,
+    "net": 10.0,
+    "python_prediction": 6.894089811310813
+  },
+  {
+    "family": "cooling",
+    "heat": 30.0,
+    "net": 10.0,
+    "python_prediction": 3.9999999999999996
+  },
+  {
+    "family": "cooling",
+    "heat": 50.0,
+    "net": 20.0,
+    "python_prediction": 2.7498378428117767
+  },
+  {
+    "family": "cooling",
+    "heat": 20.0,
+    "net": 20.0,
+    "python_prediction": 1.0
+  },
+  {
+    "family": "cooling",
+    "heat": 60.0,
+    "net": 5.0,
+    "python_prediction": 12.0
+  },
+  {
+    "family": "cooling",
+    "heat": 35.0,
+    "net": 12.0,
+    "python_prediction": 2.97687247120047
+  },
+  {
+    "family": "cooling",
+    "heat": 45.0,
+    "net": 17.0,
+    "python_prediction": 2.715583338438124
+  },
+  {
+    "family": "heating",
+    "heat": 20.0,
+    "net": 10.0,
+    "python_prediction": 3.2422324434095864
+  },
+  {
+    "family": "heating",
+    "heat": 60.0,
+    "net": 10.0,
+    "python_prediction": 6.894089811310813
+  },
+  {
+    "family": "heating",
+    "heat": 30.0,
+    "net": 10.0,
+    "python_prediction": 3.9999999999999996
+  },
+  {
+    "family": "heating",
+    "heat": 50.0,
+    "net": 20.0,
+    "python_prediction": 2.7498378428117767
+  },
+  {
+    "family": "heating",
+    "heat": 20.0,
+    "net": 20.0,
+    "python_prediction": 1.0
+  },
+  {
+    "family": "heating",
+    "heat": 60.0,
+    "net": 5.0,
+    "python_prediction": 12.0
+  },
+  {
+    "family": "heating",
+    "heat": 35.0,
+    "net": 12.0,
+    "python_prediction": 2.97687247120047
+  },
+  {
+    "family": "heating",
+    "heat": 45.0,
+    "net": 17.0,
+    "python_prediction": 2.715583338438124
+  },
+  {
+    "family": "power",
+    "heat": 100.0,
+    "net": 50.0,
+    "python_prediction": 0.4613130035327423
+  },
+  {
+    "family": "power",
+    "heat": 300.0,
+    "net": 50.0,
+    "python_prediction": 0.17053536631339244
+  },
+  {
+    "family": "power",
+    "heat": 150.0,
+    "net": 70.0,
+    "python_prediction": 0.4872822997933417
+  },
+  {
+    "family": "power",
+    "heat": 250.0,
+    "net": 60.0,
+    "python_prediction": 0.24338221717394978
+  },
+  {
+    "family": "power",
+    "heat": 100.0,
+    "net": 80.0,
+    "python_prediction": 0.8
+  },
+  {
+    "family": "power",
+    "heat": 300.0,
+    "net": 35.0,
+    "python_prediction": 0.11666666666666667
+  },
+  {
+    "family": "power",
+    "heat": 175.0,
+    "net": 45.0,
+    "python_prediction": 0.24133589025028626
+  },
+  {
+    "family": "power",
+    "heat": 225.0,
+    "net": 55.0,
+    "python_prediction": 0.2365134169919643
+  }
+]

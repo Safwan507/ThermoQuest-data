@@ -1,0 +1,15 @@
+import {cycleModel,compareModels,COLAB_URL} from './colab-predict.js';
+const savedInputs={};
+const fmt=v=>Number(v).toFixed(3);
+export function mlMarkup(cycle){
+ const model=cycleModel(cycle),power=model.power;
+ const v=savedInputs[cycle]||{heat:power?200:30,workIn:power?10:12,workOut:power?80:0};
+ const fields=[['heat',power?'Heat input Qin':cycle==='cooling'?'Cooling heat QL':'Heating output QH'],['workIn','Work input Win'],['workOut','Work output Wout']];
+ return `<section class="ml-card card" id="ml-advisor"><div class="eyebrow">AI & MACHINE LEARNING</div><h2>Predict ${power?'efficiency':'COP'}</h2><p class="muted">Adjust the sliders. Same dataset, models and test split as the Colab core.</p><div class="ml-grid"><form id="ml-form">${fields.map(([key,label],i)=>{const [min,max]=model.ranges[i];return `<div class="field"><label for="ml-${key}">${label} · <output id="ml-${key}-value">${v[key]}</output> kW</label><input id="ml-${key}" type="range" min="${min}" max="${max}" step="1" value="${v[key]}" ${min===max?'disabled':''}><div class="limits"><span>${min} kW</span><span>${max} kW</span></div></div>`;}).join('')}<button type="submit" class="gold">Predict</button></form><div id="ml-result" aria-live="polite"><p class="muted">Press Predict to compare the three models.</p></div></div><div class="row ml-downloads"><a class="secondary ml-link" href="${COLAB_URL}" target="_blank" rel="noopener noreferrer">Open Colab Core</a><a class="secondary ml-link" href="./data/ThermoQuest-Cycles-120-Numeric.csv" download>Download Dataset</a></div></section>`;
+}
+export function bindMLAdvisor(root,cycle){
+ const $=s=>root.querySelector(s);
+ const read=()=>Object.fromEntries(['heat','workIn','workOut'].map(k=>[k,Number($('#ml-'+k).value)]));
+ for(const key of ['heat','workIn','workOut'])$('#ml-'+key).oninput=()=>{savedInputs[cycle]=read();$('#ml-'+key+'-value').textContent=$('#ml-'+key).value;$('#ml-result').innerHTML='<p class="muted">Press Predict to update the results.</p>';};
+ $('#ml-form').onsubmit=e=>{e.preventDefault();try{const values=read();savedInputs[cycle]=values;const r=compareModels(cycle,values),factor=r.power?100:1,unit=r.power?'%':'COP',errorUnit=r.power?'pp':'COP';$('#ml-result').innerHTML=`<div class="big-metric"><span>Engineering value</span><strong>${fmt(r.reference*factor)} ${unit}</strong></div>${r.inside?`<div class="ml-table-scroll"><table><thead><tr><th>Model</th><th>Prediction (${unit})</th><th>Error (${errorUnit})</th><th>Test MAE (${errorUnit})</th></tr></thead><tbody>${r.results.map(m=>`<tr><td>${m.name}</td><td>${fmt(m.prediction*factor)}</td><td>${fmt(m.error*factor)}</td><td>${fmt(m.mae*factor)}</td></tr>`).join('')}</tbody></table></div><p class="note">Error: difference from the engineering value. Test MAE: average error on the small held-out test set. Predictions are approximate.${r.power?' pp = percentage points.':''}</p>`:'<p class="note">Outside the training range. Engineering value only.</p>'}`;}catch(error){$('#ml-result').innerHTML=`<div class="status bad">${error.message}</div>`;}};
+}

@@ -1,0 +1,4 @@
+case,h1_kJ_per_kg,h2_kJ_per_kg,h3_kJ_per_kg,h4_kJ_per_kg,flow_kg_per_s,expected_net_kW,expected_efficiency_fraction
+A,200,210,3000,2200,1,790,0.2831541218637993
+B,200,210,3200,2300,1,890,0.2976588628762542
+C,200,210,3200,2100,1,1090,0.3645484949832776

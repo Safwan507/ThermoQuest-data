@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {buildRobot,ROBOT_DESIGNS,animateRobot} from '../src/three/robotModels.js';
+import {createFactoryScene} from '../src/three/scene.js';
+test('Four real 3D robot models have distinct, progressively richer geometries',()=>{let counts=[];for(let [i,kind]of ['reflex','model','goal','utility'].entries()){let robot=buildRobot(kind),meshes=[];robot.traverse(o=>{if(o.isMesh)meshes.push(o);});assert.equal(robot.isGroup,true);assert.equal(robot.userData.tier,i+1);assert.ok(meshes.every(m=>m.geometry.attributes.position.count>0));counts.push(meshes.length);animateRobot(robot,1,true);}assert.ok(counts[0]<counts[1]&&counts[1]<counts[2]&&counts[2]<counts[3],String(counts));});
+test('Simple Reflex is spherical; Utility has an explicit energy halo',()=>{let simple=buildRobot('reflex'),utility=buildRobot('utility');assert.ok(simple.children.some(c=>c.geometry?.type==='SphereGeometry'));assert.ok(utility.userData.utilityHalo?.isMesh);assert.equal(typeof createFactoryScene,'function');});

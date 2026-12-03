@@ -1,0 +1,5 @@
+mission,cycle,heat_input_or_useful_kW,work_input_kW,turbine_output_kW,expected_useful_kW,expected_COP,expected_efficiency_fraction,expected_heat_rejected_kW
+1,cooling,30,8,0,30,3.75,,38
+2,heating,60,12,0,60,5,,60
+3,rankine,200,10,80,70,,0.35,130
+4,brayton,200,50,120,70,,0.35,130

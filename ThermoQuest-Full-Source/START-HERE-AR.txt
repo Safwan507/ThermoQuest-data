@@ -1,0 +1,56 @@
+آخر نسخة من ThermoQuest - إصدار 2.3.0 مع تحديث BFS
+نسخة الموقع المنشورة: 9
+
+التشغيل السريع على الكمبيوتر:
+افتح ThermoQuest-Offline.html في المتصفح. يتطلب عالم 3D دعم WebGL.
+
+تشغيل الملفات القابلة للتعديل:
+من داخل مجلد المشروع شغّل:
+python -m http.server 8000 --directory dist
+ثم افتح:
+http://localhost:8000
+
+تعديل الكود وإعادة البناء:
+ثبّت Node.js ثم افتح الطرفية داخل مجلد المشروع ونفّذ:
+npm ci
+npm test
+npm run build
+التعديلات في ملفات المصدر لا تظهر في النسخة المجمعة إلا بعد إعادة البناء.
+
+تدريب نماذج ML الحالية:
+python -m pip install -r ml/requirements.txt
+python ml/train_colab_models.py
+ثم أعد بناء اللعبة: npm run build
+نماذج الواجهة الحالية: Polynomial Regression وLinear Regression وDecision Tree.
+ملفات KNN الأقدم محفوظة للتوثيق والاختبارات، وليست نماذج واجهة التوقع الحالية.
+
+آخر التحديثات:
+Goal-Based وUtility-Based يستخدمان BFS في Project Game وعالم 3D.
+Utility في Project Game = -عدد خطوات أقصر طريق.
+الـUtility في عالم 3D له سياسة منفصلة تشمل البطارية والشحن.
+زر AI & Machine Learning Core أولًا وزر Start the Game ثانيًا بنفس الحجم.
+مدخلات التوقع داخل اللعبة بأشرطة سحب ضمن حدود البيانات.
+
+رفع الكود إلى GitHub من الكمبيوتر:
+1. فك ضغط الحزمة.
+2. افتح مستودع الكود ThermoQuest، وليس مستودع البيانات ThermoQuest-data.
+3. اختر Add file ثم Upload files.
+4. اسحب محتويات مجلد ThermoQuest-Full-Source بما فيها المجلدات مع الحفاظ على ترتيبها.
+5. اكتب Update game - BFS and ML core ثم Commit changes.
+اجعل README.md وpackage.json وdist في المستوى الرئيسي للمستودع.
+يمكن رفع ملف ZIP كما هو من الجوال كنسخة احتياطية؛ GitHub لا يفك ضغطه تلقائيًا.
+الرفع إلى مستودع الكود وحده لا ينشر موقع لعب جديدًا.
+
+Google Colab:
+https://colab.research.google.com/drive/1LRsSCTlzT7kSg3sop93it0ViWWMBxk6x?usp=sharing
+الدفتر الحالي موجود في هذا الرابط، وليس مرفقًا كملف ipynb في هذه الحزمة.
+لإضافته إلى مستودعك: من Colab اختر File ثم Download ثم Download .ipynb وارفع الملف.
+الـCSV الرقمي مرفق داخل data/cycles-numeric.csv وdist/data/ThermoQuest-Cycles-120-Numeric.csv.
+
+لقراءة ملفك المنشور في GitHub داخل Colab:
+data = pd.read_csv("https://raw.githubusercontent.com/Safwan507/ThermoQuest-data/main/ThermoQuest-Cycles-120-Numeric.csv")
+
+الموقع الحالي:
+https://thermoquest-ai-final.sublimelinden3.chatgpt.site/
+
+هذه حزمة اللعبة كاملة. نطاق التقرير الأكاديمي المتفق عليه: Project Game وGoogle Colab فقط.
